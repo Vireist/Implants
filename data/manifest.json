@@ -8,7 +8,7 @@
     "implants/synth_heart.md",
     "implants/filter_lungs.md",
     "implants/adrenal_injector.md",
-    "implants/ghost_arm.md",
+    "implants/arm_ghost.md",
     "implants/arm_reinforced.md",
     "implants/arm_blade.md",
     "implants/leg_runner.md",
@@ -22,6 +22,7 @@
     "implants/throat_voice.md",
     "implants/teeth_tungsten.md",
     "implants/power_isotope_dirty.md",
-    "implants/skin_chameleon.md"
+    "implants/skin_chameleon.md",
+    "implants/barrier_chelate.md"
   ]
 }
