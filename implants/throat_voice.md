@@ -2,7 +2,9 @@
 id: throat_voice
 name: Голосовой модулятор «Шифрант»
 category: utility
-quality: mass
+source: mass
+vendor: info_potok
+legality: licensed
 cost: 25000
 maintenance: 250
 subscription: false
@@ -15,7 +17,6 @@ energy:
   type: battery
   risk: low
 tags:
-  - utility
   - voice
   - crypto
 maxInstallations: 1

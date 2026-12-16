@@ -2,7 +2,9 @@
 id: emotional_damper
 name: Эмоциональный демпфер
 category: neural
-quality: mass
+source: mass
+vendor: raggs_tek
+legality: licensed
 cost: 60000
 maintenance: 0
 subscription: false
@@ -15,7 +17,6 @@ energy:
   type: battery
   risk: low
 tags:
-  - neural
   - damper
 maxInstallations: 1
 ---

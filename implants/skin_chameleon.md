@@ -2,7 +2,9 @@
 id: skin_chameleon
 name: Хроматофоры «Хамелеон»
 category: utility
-quality: corporate
+source: corporate
+vendor: agro_gen
+legality: licensed
 cost: 150000
 maintenance: 2000
 subscription: false
@@ -15,9 +17,8 @@ energy:
   type: bioelectric
   risk: low
 tags:
-  - skin
   - stealth
-  - bioelectric
+  - subdermal
 maxInstallations: 1
 ---
 

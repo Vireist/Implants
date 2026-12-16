@@ -2,11 +2,15 @@
 id: id_chip
 name: Подкожный ID-чип
 category: utility
-quality: mass
+source: mass
+vendor: gos_cifra
+legality: licensed
 cost: 5000
 maintenance: 0
 subscription: false
-slots: [torso_core, skin]
+slots:
+  - torso_core
+  - skin
 extraOccupies: []
 neuralLoad: 0
 capacityBonus: 0
@@ -17,7 +21,7 @@ tags:
   - id
   - geo
   - mandatory
-  - bioelectric
+  - subdermal
 ---
 
 Обязателен для граждан: без него нет работы, жилья, билетов и карточек на еду. Встроенный геолокатор передаёт маршрут полиции и ГосЦифре.

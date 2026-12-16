@@ -2,7 +2,9 @@
 id: ears_audio
 name: Ушные импланты «Слухач»
 category: sensory
-quality: mass
+source: mass
+vendor: info_potok
+legality: licensed
 cost: 40000
 maintenance: 0
 subscription: false
@@ -15,10 +17,8 @@ energy:
   type: bioelectric
   risk: low
 tags:
-  - sensory
   - audio
   - radio
-  - bioelectric
 maxInstallations: 1
 ---
 

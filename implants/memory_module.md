@@ -2,7 +2,9 @@
 id: memory_module
 name: Нейро-модуль памяти
 category: neural
-quality: mass
+source: mass
+vendor: raggs_tek
+legality: licensed
 cost: 80000
 maintenance: 0
 subscription: false
@@ -15,7 +17,6 @@ energy:
   type: battery
   risk: low
 tags:
-  - neural
   - memory
 maxInstallations: 1
 ---

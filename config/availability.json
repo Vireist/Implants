@@ -1,0 +1,25 @@
+{
+  "presets": [
+    { "id": "street", "name": "Уличный старт (Нижний ярус)",
+      "desc": "Рипердоки, б/у и самопал. Витрины не по карману.",
+      "allow": { "sources": ["scrap"], "maxCost": 150000 } },
+    { "id": "mid_tier", "name": "Неоновый Пояс (клерк)",
+      "desc": "Витрины и лицензированные клиники, кредит на «Литеру».",
+      "allow": { "sources": ["mass"], "legality": ["licensed", "gray"], "maxCost": 120000 } },
+    { "id": "corporate", "name": "Корпоративный сотрудник",
+      "desc": "Витрины + внутренние линейки своего концерна. Вендора задай в персонаже.",
+      "allow": { "sources": ["mass", "corporate"], "legality": ["licensed"] } },
+    { "id": "operative", "name": "Оперсостав МВП",
+      "desc": "Казёнка и потребительский рынок.",
+      "allow": { "sources": ["mass", "state"], "legality": ["licensed", "gray"] } },
+    { "id": "military", "name": "Военный контракт",
+      "desc": "Армейское снабжение и корпоративные линейки по контракту.",
+      "allow": { "sources": ["mass", "corporate", "military"], "legality": ["licensed", "gray"] } },
+    { "id": "black_market", "name": "Чёрный рынок",
+      "desc": "Всё, что прошло через рипердоков и Архивариусов, включая крякнутое.",
+      "allow": { "vendors": ["ripperdoc", "archivarius"] } },
+    { "id": "orbital", "name": "Орбитальная элита",
+      "desc": "«Спектр», премиум и внутренние корпоративные линейки.",
+      "allow": { "sources": ["mass", "corporate", "orbital"], "legality": ["licensed"] } }
+  ]
+}

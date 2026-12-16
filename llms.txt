@@ -1,0 +1,15 @@
+# Изотопный Ярус — импланты (машиночитаемые данные)
+Сеттинг: киберпанк, Россия, 2054. Источник истины: implants/*.md (YAML frontmatter).
+Полный дамп (импланты + все реестры + пресеты): https://raw.githubusercontent.com/Vireist/Implants/main/data/implants.json
+Построчно (JSONL): https://raw.githubusercontent.com/Vireist/Implants/main/data/implants.jsonl
+JSON Schema: https://raw.githubusercontent.com/Vireist/Implants/main/schema/implant.schema.json и https://raw.githubusercontent.com/Vireist/Implants/main/schema/character.schema.json
+Ключевые поля: source (канал доступа: scrap|mass|corporate|state|military|orbital),
+vendor (производитель или канал сбыта), legality (licensed|gray|forbidden),
+power{provides,capacity,cell} — только у источников питания: батарея или изотопная ячейка
+ставится как отдельный имплант и кормит до capacity потребителей; источник не обязателен,
+без него потребитель обесточен (предупреждение, не блокировка).
+cost/maintenance в рублях, neuralLoad/capacityBonus, energy{type,risk},
+tags — только смысловые, значения из реестра registries.tags.
+Доступность для персонажа: schema/character.schema.json, семантика — И между осями,
+ИЛИ внутри списков, deny сильнее allow, allow.ids — исключения поверх фильтров.
+Имплантов: 24. Файлы data/ и schema/ генерируются GitHub Action, руками не править.

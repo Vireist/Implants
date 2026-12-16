@@ -2,7 +2,9 @@
 id: torso_skeleton
 name: Усиленный скелет
 category: armor
-quality: corporate
+source: corporate
+vendor: ural_kinetics
+legality: licensed
 cost: 400000
 maintenance: 0
 subscription: false
@@ -15,9 +17,7 @@ energy:
   type: none
   risk: none
 tags:
-  - armor
-  - skeleton
-  - titanium
+  - endurance
 maxInstallations: 1
 ---
 

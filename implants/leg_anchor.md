@@ -2,7 +2,9 @@
 id: leg_anchor
 name: Магнитные якоря «Опора»
 category: utility
-quality: corporate
+source: corporate
+vendor: ural_kinetics
+legality: licensed
 cost: 120000
 maintenance: 600
 subscription: false
@@ -16,7 +18,6 @@ energy:
   type: battery
   risk: low
 tags:
-  - legs
   - prosthetic
   - magnet
 maxInstallations: 2

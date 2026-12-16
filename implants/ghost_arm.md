@@ -2,7 +2,9 @@
 id: ghost_arm
 name: Рука «Призрак»
 category: arms
-quality: scrap
+source: scrap
+vendor: ripperdoc
+legality: gray
 cost: 40000
 maintenance: 500
 subscription: false
@@ -16,9 +18,7 @@ energy:
   type: battery
   risk: medium
 tags:
-  - arm
-  - prizrak
-  - scrap
+  - prosthetic
 conflicts:
   tags:
     - prosthetic

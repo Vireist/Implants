@@ -2,7 +2,9 @@
 id: arm_blade
 name: Боевая рука «Коса»
 category: combat
-quality: scrap
+source: scrap
+vendor: ripperdoc
+legality: forbidden
 cost: 150000
 maintenance: 500
 subscription: false
@@ -16,10 +18,9 @@ energy:
   type: battery
   risk: low
 tags:
-  - arm
   - prosthetic
+  - weapon
   - blade
-  - forbidden
 conflicts:
   tags:
     - prosthetic

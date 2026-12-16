@@ -2,7 +2,9 @@
 id: arm_reinforced
 name: Усиленная рука «Кувалда»
 category: arms
-quality: mass
+source: mass
+vendor: ural_kinetics
+legality: licensed
 cost: 220000
 maintenance: 2100
 subscription: false
@@ -16,8 +18,8 @@ energy:
   type: battery
   risk: low
 tags:
-  - arm
   - prosthetic
+  - strength
   - industrial
 conflicts:
   tags:

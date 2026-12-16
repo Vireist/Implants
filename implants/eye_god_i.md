@@ -2,7 +2,9 @@
 id: eye_god_i
 name: «Око Бога» Серия И («Интеграция»)
 category: neural
-quality: mass
+source: mass
+vendor: raggs_tek
+legality: licensed
 cost: 50000
 maintenance: 3000
 subscription: true
@@ -18,9 +20,10 @@ energy:
   risk: low
 tags:
   - eye_god
+  - litera
   - backup
+  - vision
   - smoothing
-  - bioelectric
 maxInstallations: 2
 ---
 

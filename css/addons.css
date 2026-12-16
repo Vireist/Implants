@@ -1,0 +1,234 @@
+/* Дополнения к оригинальному style.css. Базовые классы (.panel, .action, .chip,
+   .catalog-card, .warning-item, поля ввода) НЕ переопределяются — их держит style.css. */
+:root{
+    --iz-coral:#e8796b; --iz-teal:#8fd8d2; --iz-amber:#d9a05b; --iz-red:#e85a50;
+    --iz-ink:rgba(232,121,107,.22); --iz-ink2:rgba(232,121,107,.45);
+    --iz-teal-ink:rgba(143,216,210,.4); --iz-dark:rgba(24,14,14,.85); --iz-muted:#9a8a80;
+}
+
+/* шапка: инструменты внутри существующего nav */
+.hdr-tools{display:inline-flex;align-items:center;gap:8px;margin-left:14px;flex-wrap:wrap;vertical-align:middle}
+.hdr-avail{font-size:11px;color:var(--iz-teal);border:1px solid var(--iz-teal-ink);padding:3px 8px;border-radius:8px;white-space:nowrap}
+.hdr-char{max-width:180px;background:var(--iz-dark);border:1px solid var(--iz-ink);color:inherit;font:inherit;font-size:12px;padding:4px 8px;border-radius:8px}
+.hdr-plus{padding:4px 9px}
+#hdr-sound.off{opacity:.5;text-decoration:line-through}
+nav a.active{color:var(--iz-teal);text-shadow:0 0 8px rgba(143,216,210,.4)}
+
+/* варианты существующих .action / .chip */
+.action-ghost{background:transparent;color:var(--iz-muted);border-color:var(--iz-ink)}
+.action-ghost:hover:not(:disabled){color:var(--iz-teal);border-color:var(--iz-teal-ink)}
+.action-file{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip.src-scrap{color:var(--iz-coral);border-color:rgba(232,121,107,.5)}
+.chip.src-mass{color:var(--iz-teal);border-color:var(--iz-teal-ink)}
+.chip.src-corporate{color:var(--iz-amber);border-color:rgba(217,160,91,.5)}
+.chip.src-state{color:#b8a898;border-color:rgba(184,168,152,.45)}
+.chip.src-military{color:var(--iz-red);border-color:rgba(232,90,80,.5)}
+.chip.src-orbital{color:#b8e8e2;border-color:rgba(184,232,226,.45)}
+.chip.leg-licensed{color:var(--iz-teal);border-color:var(--iz-teal-ink)}
+.chip.leg-gray{color:var(--iz-amber);border-color:rgba(217,160,91,.45)}
+.chip.leg-forbidden{color:var(--iz-red);border-color:rgba(232,90,80,.55)}
+.chip-vendor{color:var(--iz-muted)}
+.chip-tag{color:var(--iz-teal);border-color:rgba(143,216,210,.3)}
+.chip-hb{color:var(--iz-amber);border-color:rgba(217,160,91,.5)}
+.chip-id button{background:none;border:none;color:var(--iz-red);cursor:pointer;font:inherit;font-size:13px;padding:0 0 0 4px}
+
+/* мультиселекты и подбор id */
+.chip-multi{display:flex;flex-wrap:wrap}
+.chip-group-label{width:100%;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--iz-muted);margin:8px 0 2px}
+.toggle-chip{font:inherit;font-size:12px;padding:4px 10px;border-radius:16px;border:1px solid var(--iz-ink);background:transparent;color:var(--iz-muted);cursor:pointer;margin:2px}
+.toggle-chip:hover{color:var(--iz-coral);border-color:var(--iz-ink2)}
+.toggle-chip.on{color:var(--iz-teal);border-color:rgba(143,216,210,.6);background:rgba(143,216,210,.1)}
+.idpick-selected{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+.idpick-search{width:100%}
+.idpick-list{display:flex;flex-direction:column;gap:4px;margin-top:5px;max-height:170px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--iz-coral) transparent}
+.idpick-item{display:block;width:100%;text-align:left;background:transparent;border:1px solid var(--iz-ink);border-radius:8px;color:inherit;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}
+.idpick-item:hover{color:var(--iz-teal);border-color:var(--iz-teal-ink)}
+
+/* фильтры каталога */
+.filters-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.filters-row input[type=text]{flex:1;min-width:160px}
+.filters-row select{max-width:170px}
+.count{color:var(--iz-teal);font-size:12px}
+.range-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--iz-muted)}
+.range-label output{color:var(--iz-teal);min-width:80px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:150px;height:5px;border-radius:3px;background:linear-gradient(90deg,rgba(232,121,107,.5),rgba(143,216,210,.5));cursor:pointer;border:none;padding:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--iz-coral);border:2px solid #180e0e}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--iz-coral);border:2px solid #180e0e}
+.switch{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:12px;color:var(--iz-muted);user-select:none}
+.switch input{appearance:none;-webkit-appearance:none;width:32px;height:16px;border-radius:8px;background:var(--iz-dark);border:1px solid var(--iz-ink);position:relative;cursor:pointer;margin:0;padding:0}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:var(--iz-muted);transition:.15s}
+.switch input:checked{border-color:var(--iz-teal-ink)}
+.switch input:checked::after{left:18px;background:var(--iz-teal)}
+.switch input:checked+span{color:var(--iz-teal)}
+
+/* формы мастерской и редактора персонажа */
+.form-section{border-top:1px solid var(--iz-ink);padding-top:10px;margin-top:12px}
+.form-section:first-child{border-top:none;margin-top:0;padding-top:0}
+.form-section h3{color:var(--iz-teal);font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 6px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.form-field.wide{grid-column:1/-1}
+.form-field label{font-size:11px;color:var(--iz-muted)}
+.form-field input,.form-field select{width:100%}
+.val-item{font-size:12px;padding:3px 0}
+.val-err{color:var(--iz-red)}
+.val-warn{color:var(--iz-amber)}
+.val-ok{color:var(--iz-teal)}
+
+/* списки библиотеки и пресетов */
+.lib-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.lib-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--iz-ink);border-radius:10px;padding:8px 12px;flex-wrap:wrap}
+.lib-item .actions{margin:0}
+
+/* персонажи */
+.chars-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-bottom:16px}
+.char-card{border:1px solid var(--iz-ink);border-radius:12px;padding:14px;background:rgba(30,18,18,.5)}
+.char-card.active{border-color:var(--iz-teal-ink);box-shadow:0 0 14px rgba(143,216,210,.12)}
+.char-card h3{margin:0 0 4px}
+.char-stats{display:flex;gap:12px;font-size:12px;color:var(--iz-muted);margin:6px 0;flex-wrap:wrap}
+.char-stats b{color:var(--iz-coral)}
+.avail-preview{border:1px dashed var(--iz-ink2);border-radius:10px;padding:10px;margin-top:10px;font-size:12px}
+.avail-preview .big{font-size:17px;color:var(--iz-teal)}
+
+/* drawer и тосты */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(10,6,6,.6);z-index:90}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,94vw);background:#1c1111;border-left:1px solid var(--iz-ink2);z-index:100;padding:18px;overflow-y:auto;transform:translateX(105%);transition:transform .25s ease;scrollbar-width:thin;scrollbar-color:var(--iz-coral) transparent}
+.drawer.open{transform:none;box-shadow:-16px 0 40px rgba(0,0,0,.5)}
+.drawer-close{float:right}
+.drawer::-webkit-scrollbar,.idpick-list::-webkit-scrollbar{width:8px}
+.drawer::-webkit-scrollbar-track,.idpick-list::-webkit-scrollbar-track{background:rgba(24,14,14,.8)}
+.drawer::-webkit-scrollbar-thumb,.idpick-list::-webkit-scrollbar-thumb{background:rgba(232,121,107,.4);border-radius:4px}
+.drawer::-webkit-scrollbar-thumb:hover,.idpick-list::-webkit-scrollbar-thumb:hover{background:rgba(232,121,107,.6)}
+.toasts{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{display:flex;gap:10px;align-items:center;background:#241616;border:1px solid var(--iz-ink2);border-radius:10px;padding:9px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.toast-ok{border-color:var(--iz-teal-ink)}
+.toast-error{border-color:rgba(232,90,80,.55)}
+.toast-undo{background:none;border:1px solid var(--iz-teal-ink);color:var(--iz-teal);border-radius:6px;padding:3px 10px;cursor:pointer;font:inherit;font-size:11px}
+.toast.out{opacity:0;transition:opacity .3s}
+
+/* гейт: дополнения */
+.gate-extra{margin-top:12px;border-top:1px solid var(--iz-ink);padding-top:12px}
+.gate-extra textarea{width:100%}
+.dropzone.dragover{border-color:var(--iz-teal)}
+
+@media (max-width:900px){
+    .form-grid{grid-template-columns:1fr}
+    .hdr-tools{margin-left:0}
+}
+
+/* === правки UI: равные кнопки, скролл мастерской, чекбокс, шапка, группы тысяч === */
+/* 1. единая геометрия всех .action (button / label / a) */
+.action{display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-height:34px;line-height:1.2;vertical-align:middle}
+.actions select{min-height:34px;box-sizing:border-box}
+.actions textarea{flex:1;min-width:220px}
+/* 2. форма мастерской скроллится внутри панели, а не растягивает страницу */
+.panel.forge-scroll{max-height:calc(100vh - 130px);overflow-y:auto;position:sticky;top:12px;scrollbar-width:thin;scrollbar-color:var(--iz-coral) transparent}
+.panel.forge-scroll::-webkit-scrollbar{width:8px}
+.panel.forge-scroll::-webkit-scrollbar-track{background:rgba(24,14,14,.8)}
+.panel.forge-scroll::-webkit-scrollbar-thumb{background:rgba(232,121,107,.4);border-radius:4px}
+.panel.forge-scroll::-webkit-scrollbar-thumb:hover{background:rgba(232,121,107,.6)}
+/* 4. нормальный чекбокс; width:100% больше не растягивает checkbox/range */
+.form-field input:not([type=checkbox]):not([type=range]),.form-field select{width:100%}
+.form-field input[type=checkbox]{width:auto}
+.check-line{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--iz-muted)}
+.check-line input{width:16px;height:16px;accent-color:var(--iz-coral);cursor:pointer}
+.check-line input:checked+span{color:var(--iz-teal)}
+/* 5. поля с группировкой тысяч */
+.num-grouped{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+/* 6. шапка: инструменты отдельным правым блоком, не переносятся под низ */
+header.top-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header.top-bar nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;min-width:0}
+header.top-bar .hdr-tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:nowrap}
+.hdr-char{max-width:160px}
+@media (max-width:1100px){header.top-bar .hdr-tools{width:100%;justify-content:flex-end;margin-left:0}}
+
+/* === ФИКС: одинаковая высота кнопок button / label / a в одном ряду === */
+.action,
+a.action,
+button.action,
+label.action{
+    display:inline-flex !important;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    height:34px !important;
+    min-height:0 !important;
+    padding:0 14px !important;   /* вертикальные паддинги оригинала обнулены */
+    margin:0;
+    font-family:inherit !important;
+    font-size:13px !important;
+    line-height:1 !important;
+    white-space:nowrap;
+    box-sizing:border-box !important;
+    vertical-align:middle;
+}
+/* скрытый file-input внутри label не должен участвовать в раскладке */
+.action input[hidden]{display:none !important}
+/* селект и текстовые поля в тех же рядах — той же высоты */
+.actions select,
+.actions input[type=text],
+.hdr-char{
+    height:34px;
+    min-height:0;
+    padding:0 10px;
+    font-family:inherit;
+    font-size:13px;
+    line-height:1;
+    box-sizing:border-box;
+    vertical-align:middle;
+}
+
+/* выбор изотопной ячейки: те же 34px и та же палитра, что у остальных кнопок */
+.cell-pick{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.cell-pick .meta{margin-right:2px}
+.action.cell-on{color:var(--iz-teal);border-color:var(--iz-teal-ink);background:rgba(143,216,210,.12)}
+.action.cell-on:hover:not(:disabled){color:var(--iz-teal);border-color:var(--iz-teal)}
+.cell-note{font-size:11.5px;color:var(--iz-muted);margin:6px 0 0}
+.chip-cell-clean{color:var(--iz-teal);border-color:var(--iz-teal-ink)}
+.chip-cell-dirty{color:var(--iz-amber);border-color:rgba(217,160,91,.55);background:rgba(217,160,91,.08)}
+.form-field input:disabled{opacity:.7;cursor:not-allowed}
+
+/* произвольная изотопная ячейка: подпись + риск, геометрия как у остальных контролов */
+.cell-edit{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
+.cell-edit .cell-text{flex:1;min-width:200px;height:34px;padding:0 10px;font-family:inherit;font-size:13px;line-height:1;box-sizing:border-box}
+.cell-edit .cell-risk{height:34px;padding:0 10px;font-family:inherit;font-size:13px;line-height:1;box-sizing:border-box;max-width:190px}
+.cell-note{font-size:11.5px;color:var(--iz-muted);margin:6px 0 0}
+.chip-cell-none{color:var(--iz-muted);border-color:var(--iz-ink)}
+.chip-cell-low{color:var(--iz-teal);border-color:var(--iz-teal-ink)}
+.chip-cell-medium{color:var(--iz-amber);border-color:rgba(217,160,91,.55)}
+.chip-cell-high{color:var(--iz-red);border-color:rgba(232,90,80,.55);background:rgba(232,90,80,.08)}
+
+/* панель питания: источники, ёмкость, обесточенные потребители */
+.power-block{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--iz-ink)}
+.power-block:first-of-type{border-top:none;padding-top:0}
+.power-src{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;margin:5px 0 0}
+.power-src .name{font-weight:700}
+.power-miss{font-size:12px;color:var(--iz-red);margin:4px 0 0}
+.chip-source{color:var(--iz-teal);border-color:var(--iz-teal-ink);background:rgba(143,216,210,.08)}
+.chip-need{color:var(--iz-amber);border-color:rgba(217,160,91,.5)}
+
+/* разделение зон: игроки — шапка, мастер — отдельная янтарная полоса */
+[hidden]{display:none !important}
+.gm-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 20px;
+    background:rgba(217,160,91,.07);border-top:1px dashed rgba(217,160,91,.3);border-bottom:1px solid rgba(217,160,91,.35)}
+.gm-label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--iz-amber);margin-right:6px}
+.gm-strip .action{color:var(--iz-amber);border-color:rgba(217,160,91,.4)}
+.gm-strip .action:hover:not(:disabled){color:var(--iz-amber);border-color:var(--iz-amber);background:rgba(217,160,91,.14);box-shadow:0 0 12px rgba(217,160,91,.2)}
+.gm-strip a.active{background:rgba(217,160,91,.18);border-color:var(--iz-amber);color:var(--iz-amber)}
+.hdr-gm{color:var(--iz-muted)}
+.hdr-gm.on{color:var(--iz-amber);border-color:rgba(217,160,91,.5)}
+@media (max-width:1100px){.gm-strip{padding:8px 12px}}
+
+/* пустые служебные контейнеры не рисуются: рамка .block-reason из style.css
+   оставалась видна, когда причин блокировки нет */
+.block-reason:empty,
+.requirements-block:empty,
+[data-blockreason]:empty,
+[data-cpwr]:empty,
+[data-ipwr]:empty,
+[data-ichip]:empty,
+[data-dcellchip]:empty{display:none !important}
+
+/* название открывает карточку с описанием — подсказка кликабельности */
+.implant-option .name[data-open]{border-bottom:1px dotted rgba(232,121,107,.45);transition:color .15s,border-color .15s}
+.implant-option .name[data-open]:hover{color:var(--iz-teal);border-bottom-color:var(--iz-teal)}

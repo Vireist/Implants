@@ -1,0 +1,43 @@
+{
+  "groups": [
+    { "id": "function",     "name": "Функция" },
+    { "id": "construction", "name": "Конструкция" },
+    { "id": "series",       "name": "Серия" },
+    { "id": "trait",        "name": "Особое" }
+  ],
+  "tags": [
+    { "id": "backup",     "group": "function", "name": "Бэкап",              "desc": "Пишет снимки сознания" },
+    { "id": "vision",     "group": "function", "name": "Зрение",             "desc": "Оптика, AR, сканеры" },
+    { "id": "smoothing",  "group": "function", "name": "ИИ-сглаживание",     "desc": "Фильтры стресса и картинки" },
+    { "id": "audio",      "group": "function", "name": "Слух",               "desc": "Усиление и обработка звука" },
+    { "id": "radio",      "group": "function", "name": "Радиоканал",         "desc": "Приём и передача по радио" },
+    { "id": "voice",      "group": "function", "name": "Голос",              "desc": "Модуляция и синтез голоса" },
+    { "id": "crypto",     "group": "function", "name": "Криптосвязь",        "desc": "Закрытые каналы, субвокал" },
+    { "id": "memory",     "group": "function", "name": "Память и навыки",    "desc": "Хранение и загрузка пакетов" },
+    { "id": "reflex",     "group": "function", "name": "Реакция",            "desc": "Ускорение ответа тела" },
+    { "id": "stim",       "group": "function", "name": "Стимуляторы",        "desc": "Боевые коктейли и помпы" },
+    { "id": "damper",     "group": "function", "name": "Демпфер эмоций",     "desc": "Подавление страха и паники" },
+    { "id": "net",        "group": "function", "name": "Сетевой интерфейс",  "desc": "Прямое подключение к сети" },
+    { "id": "filter",     "group": "function", "name": "Фильтрация",         "desc": "Очистка воздуха и крови" },
+    { "id": "antirad",    "group": "function", "name": "Антирад",            "desc": "Защита от излучения" },
+    { "id": "stealth",    "group": "function", "name": "Скрытность",         "desc": "Маскировка и камуфляж" },
+    { "id": "strength",   "group": "function", "name": "Сила",               "desc": "Усиление хвата и подъёма" },
+    { "id": "endurance",  "group": "function", "name": "Выносливость",       "desc": "Стойкость и ресурс тела" },
+    { "id": "magnet",     "group": "function", "name": "Магнитное крепление","desc": "Удержание на металле" },
+    { "id": "weapon",     "group": "function", "name": "Оружие",             "desc": "Считается оружием" },
+    { "id": "blade",      "group": "function", "name": "Клинок",             "desc": "Лезвие ближнего боя" },
+    { "id": "glow",       "group": "function", "name": "Свечение",           "desc": "Биолюминесценция под кожей" },
+    { "id": "id",         "group": "function", "name": "Идентификация",      "desc": "Гражданский ID и доступ" },
+    { "id": "geo",        "group": "function", "name": "Геолокация",         "desc": "Передаёт координаты" },
+    { "id": "prosthetic", "group": "construction", "name": "Протез",         "desc": "Заменяет часть тела; конфликтует с другими протезами" },
+    { "id": "exo",        "group": "construction", "name": "Экзокаркас",     "desc": "Внешняя силовая рама" },
+    { "id": "subdermal",  "group": "construction", "name": "Подкожный",      "desc": "Монтируется под кожу" },
+    { "id": "eye_god",    "group": "series", "name": "Око Бога",             "desc": "Линейка РаггсТек" },
+    { "id": "litera",     "group": "series", "name": "Литера",               "desc": "Потребительские серии А/И/У" },
+    { "id": "grad",       "group": "series", "name": "ГРАД",                 "desc": "Ведомственные и корпоративные индексы" },
+    { "id": "spektr",     "group": "series", "name": "Спектр",               "desc": "Орбитальные индексы чистоты" },
+    { "id": "mandatory",  "group": "trait", "name": "Обязательный",          "desc": "Требуется законом" },
+    { "id": "industrial", "group": "trait", "name": "Промышленный",          "desc": "Стандарт докеров и ЧВК" },
+    { "id": "subculture", "group": "trait", "name": "Субкультурный код",     "desc": "Опознавательный знак своих" }
+  ]
+}

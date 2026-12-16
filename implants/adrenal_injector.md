@@ -2,7 +2,9 @@
 id: adrenal_injector
 name: Адреналиновый инжектор
 category: combat
-quality: mass
+source: mass
+vendor: agro_gen
+legality: licensed
 cost: 90000
 maintenance: 400
 subscription: false
@@ -15,9 +17,7 @@ energy:
   type: bioelectric
   risk: none
 tags:
-  - combat
   - stim
-  - bioelectric
 ---
 
 Имплантированный шприц-помпа с боевым коктейлем: автоматический выброс в стрессе.

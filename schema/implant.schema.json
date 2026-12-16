@@ -1,0 +1,493 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Isotope Implant",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "category",
+    "source",
+    "vendor",
+    "legality",
+    "cost",
+    "slots",
+    "neuralLoad",
+    "energy",
+    "tags"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "neural",
+        "sensory",
+        "body",
+        "arms",
+        "legs",
+        "combat",
+        "utility",
+        "power",
+        "armor",
+        "cosmetic"
+      ]
+    },
+    "source": {
+      "enum": [
+        "scrap",
+        "mass",
+        "corporate",
+        "state",
+        "military",
+        "orbital"
+      ]
+    },
+    "vendor": {
+      "enum": [
+        "raggs_tek",
+        "ural_kinetics",
+        "agro_gen",
+        "info_potok",
+        "gos_cifra",
+        "mvp",
+        "sgn",
+        "first_guard",
+        "orbital_consortium",
+        "ripperdoc",
+        "archivarius",
+        "other"
+      ]
+    },
+    "legality": {
+      "enum": [
+        "licensed",
+        "gray",
+        "forbidden"
+      ]
+    },
+    "cost": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "maintenance": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "subscription": {
+      "type": "boolean"
+    },
+    "slots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "cranial",
+          "eye_left",
+          "eye_right",
+          "torso_core",
+          "spine",
+          "arm_left",
+          "arm_right",
+          "pelvis",
+          "leg_left",
+          "leg_right",
+          "ears",
+          "throat",
+          "skin"
+        ]
+      }
+    },
+    "extraOccupies": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "cranial",
+          "eye_left",
+          "eye_right",
+          "torso_core",
+          "spine",
+          "arm_left",
+          "arm_right",
+          "pelvis",
+          "leg_left",
+          "leg_right",
+          "ears",
+          "throat",
+          "skin"
+        ]
+      }
+    },
+    "neuralLoad": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "capacityBonus": {
+      "type": "integer"
+    },
+    "energy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "risk"
+      ],
+      "description": "Что изделие требует: none — ничего, battery/isotope — внешний источник-имплант, bioelectric — тело носителя",
+      "properties": {
+        "type": {
+          "enum": [
+            "none",
+            "battery",
+            "bioelectric",
+            "isotope"
+          ]
+        },
+        "risk": {
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    "power": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provides",
+        "capacity"
+      ],
+      "description": "Только у источников питания: батарея или изотопная ячейка как отдельный имплант",
+      "properties": {
+        "provides": {
+          "enum": [
+            "battery",
+            "isotope"
+          ]
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cell": {
+          "type": "string",
+          "description": "Произвольная подпись изотопной ячейки; правится игроком в сборке"
+        }
+      },
+      "if": {
+        "properties": {
+          "provides": {
+            "const": "battery"
+          }
+        },
+        "required": [
+          "provides"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "cell"
+          ]
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "backup",
+          "vision",
+          "smoothing",
+          "audio",
+          "radio",
+          "voice",
+          "crypto",
+          "memory",
+          "reflex",
+          "stim",
+          "damper",
+          "net",
+          "filter",
+          "antirad",
+          "stealth",
+          "strength",
+          "endurance",
+          "magnet",
+          "weapon",
+          "blade",
+          "glow",
+          "id",
+          "geo",
+          "prosthetic",
+          "exo",
+          "subdermal",
+          "eye_god",
+          "litera",
+          "grad",
+          "spektr",
+          "mandatory",
+          "industrial",
+          "subculture"
+        ]
+      }
+    },
+    "maxInstallations": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "conflicts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "backup",
+              "vision",
+              "smoothing",
+              "audio",
+              "radio",
+              "voice",
+              "crypto",
+              "memory",
+              "reflex",
+              "stim",
+              "damper",
+              "net",
+              "filter",
+              "antirad",
+              "stealth",
+              "strength",
+              "endurance",
+              "magnet",
+              "weapon",
+              "blade",
+              "glow",
+              "id",
+              "geo",
+              "prosthetic",
+              "exo",
+              "subdermal",
+              "eye_god",
+              "litera",
+              "grad",
+              "spektr",
+              "mandatory",
+              "industrial",
+              "subculture"
+            ]
+          }
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "cranial",
+              "eye_left",
+              "eye_right",
+              "torso_core",
+              "spine",
+              "arm_left",
+              "arm_right",
+              "pelvis",
+              "leg_left",
+              "leg_right",
+              "ears",
+              "throat",
+              "skin"
+            ]
+          }
+        }
+      }
+    },
+    "requires": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "backup",
+              "vision",
+              "smoothing",
+              "audio",
+              "radio",
+              "voice",
+              "crypto",
+              "memory",
+              "reflex",
+              "stim",
+              "damper",
+              "net",
+              "filter",
+              "antirad",
+              "stealth",
+              "strength",
+              "endurance",
+              "magnet",
+              "weapon",
+              "blade",
+              "glow",
+              "id",
+              "geo",
+              "prosthetic",
+              "exo",
+              "subdermal",
+              "eye_god",
+              "litera",
+              "grad",
+              "spektr",
+              "mandatory",
+              "industrial",
+              "subculture"
+            ]
+          }
+        },
+        "freeSlots": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "cranial",
+              "eye_left",
+              "eye_right",
+              "torso_core",
+              "spine",
+              "arm_left",
+              "arm_right",
+              "pelvis",
+              "leg_left",
+              "leg_right",
+              "ears",
+              "throat",
+              "skin"
+            ]
+          }
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "logic": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "gt": {
+                  "type": "number"
+                },
+                "gte": {
+                  "type": "number"
+                },
+                "lt": {
+                  "type": "number"
+                },
+                "lte": {
+                  "type": "number"
+                },
+                "eq": {
+                  "type": "number"
+                }
+              }
+            },
+            "willpower": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "gt": {
+                  "type": "number"
+                },
+                "gte": {
+                  "type": "number"
+                },
+                "lt": {
+                  "type": "number"
+                },
+                "lte": {
+                  "type": "number"
+                },
+                "eq": {
+                  "type": "number"
+                }
+              }
+            },
+            "budget": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "gt": {
+                  "type": "number"
+                },
+                "gte": {
+                  "type": "number"
+                },
+                "lt": {
+                  "type": "number"
+                },
+                "lte": {
+                  "type": "number"
+                },
+                "eq": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "description": {
+      "type": "string"
+    },
+    "labels": {
+      "type": "object"
+    },
+    "homebrew": {
+      "type": "boolean",
+      "description": "Локальный имплант мастера, не из репозитория"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "power"
+        ]
+      },
+      "then": {
+        "properties": {
+          "energy": {
+            "properties": {
+              "type": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

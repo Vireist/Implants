@@ -5,32 +5,71 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Изотопный Ярус · Каталог имплантов</title>
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/addons.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link
-          href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap"
-          rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
 </head>
 <body>
-<header>
+<header class="top-bar">
   <div>
     <h1>Изотопный Ярус</h1>
-    <p>Каталог имплантов</p>
+    <p>Конструктор имплантов</p>
   </div>
   <nav>
     <a href="index.html">Конструктор</a>
+    <a href="catalog.html">Каталог</a>
   </nav>
+  <span class="hdr-tools">
+        <span id="hdr-avail" class="hdr-avail"></span>
+        <select id="hdr-char" class="hdr-char" title="Активный персонаж"></select>
+        <a class="action action-ghost hdr-plus" href="characters.html" title="Управление персонажами" data-gm hidden>＋</a>
+        <button id="hdr-gm" class="action action-ghost hdr-gm" title="Раздел мастера">⚙ МАСТЕРУ</button>
+    </span>
 </header>
+<div id="gm-strip" class="gm-strip" hidden>
+  <span class="gm-label">Режим мастера</span>
+  <a class="action action-ghost" href="editor.html">Мастерская имплантов</a>
+  <a class="action action-ghost" href="characters.html">Персонажи и доступность</a>
+  <button id="gm-exit" class="action action-ghost">Скрыть</button>
+</div>
 
 <main class="catalog-main">
   <div class="panel filters">
-    <input id="catalog-search" type="text" placeholder="Поиск: Око Бога, изотоп, рука..." />
-    <select id="catalog-category"></select>
+    <div class="filters-row">
+      <input id="cat-search" type="text" placeholder="Поиск: Око Бога, изотоп, рука..." />
+      <select id="cat-category"></select>
+      <select id="cat-source"></select>
+      <select id="cat-vendor"></select>
+      <select id="cat-legality"></select>
+      <select id="cat-slot"></select>
+      <select id="cat-tag"></select>
+      <select id="cat-sort">
+        <option value="name">По имени</option>
+        <option value="price-asc">Цена ↑</option>
+        <option value="price-desc">Цена ↓</option>
+        <option value="load-desc">Нагрузка ↓</option>
+      </select>
+    </div>
+    <div class="filters-row">
+      <label class="range-label">Цена ≤ <output id="cat-price-out"></output>
+        <input id="cat-price" type="range" min="0" max="500000" step="5000" value="500000" /></label>
+      <label class="switch"><input id="cat-context" type="checkbox" /><span>Контекст игры</span></label>
+      <label class="switch"><input id="cat-hb" type="checkbox" checked /><span>Домашние</span></label>
+      <select id="cat-views" title="Сохранённые виды"></select>
+      <button id="cat-view-save" class="action action-ghost">Сохранить вид</button>
+      <button id="cat-view-del" class="action action-ghost">✕ вид</button>
+      <button id="cat-clear" class="action action-ghost">Сброс</button>
+      <span id="cat-count" class="count"></span>
+      <a class="action action-ghost" href="data/implants.json" target="_blank" rel="noopener" data-gm hidden>JSON для ботов</a>
+    </div>
   </div>
-
-  <div id="catalog-list" class="catalog-grid"></div>
+  <div id="catalog-grid" class="catalog-grid"></div>
 </main>
+
+<div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+<aside id="drawer" class="drawer" aria-label="Карточка импланта"></aside>
+<div id="toasts" class="toasts" aria-live="polite"></div>
 
 <div class="hud-decor" aria-hidden="true">
   <div class="hud-binary">01001001 01001010
@@ -41,14 +80,12 @@
     01001011 01000010
     01010011 01000011
     01000001 01001110</div>
-
   <div class="hud-vertical">BREACH PROTOCOL 104.008</div>
-
   <div class="hud-barcode"></div>
   <div class="hud-terminal">ROOT@IZOTOP-YARUS:~#</div>
 </div>
 
 <script src="vendor/js-yaml.min.js"></script>
-<script src="js/app.js"></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -2,7 +2,9 @@
 id: teeth_tungsten
 name: Зубы из вольфрама
 category: cosmetic
-quality: scrap
+source: scrap
+vendor: ripperdoc
+legality: gray
 cost: 20000
 maintenance: 0
 subscription: false
@@ -15,9 +17,7 @@ energy:
   type: none
   risk: none
 tags:
-  - cosmetic
-  - combat
-  - jaw
+  - weapon
 maxInstallations: 1
 ---
 

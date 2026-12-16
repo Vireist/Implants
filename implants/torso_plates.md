@@ -2,7 +2,9 @@
 id: torso_plates
 name: Бронепластины под кожу
 category: armor
-quality: mass
+source: mass
+vendor: ural_kinetics
+legality: licensed
 cost: 300000
 maintenance: 0
 subscription: false
@@ -15,7 +17,6 @@ energy:
   type: none
   risk: none
 tags:
-  - armor
   - subdermal
 maxInstallations: 1
 ---

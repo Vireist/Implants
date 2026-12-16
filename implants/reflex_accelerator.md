@@ -2,7 +2,9 @@
 id: reflex_accelerator
 name: Рефлекторный ускоритель
 category: combat
-quality: mass
+source: mass
+vendor: raggs_tek
+legality: licensed
 cost: 150000
 maintenance: 0
 subscription: false
@@ -15,7 +17,6 @@ energy:
   type: battery
   risk: low
 tags:
-  - combat
   - reflex
 requires:
   attributes:

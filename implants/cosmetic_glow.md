@@ -2,11 +2,16 @@
 id: cosmetic_glow
 name: Светящиеся татуировки «Светляки»
 category: cosmetic
-quality: mass
+source: mass
+vendor: agro_gen
+legality: licensed
 cost: 15000
 maintenance: 0
 subscription: false
-slots: [arm_left, arm_right, skin]
+slots:
+  - arm_left
+  - arm_right
+  - skin
 extraOccupies: []
 neuralLoad: 0
 capacityBonus: 0
@@ -14,10 +19,9 @@ energy:
   type: bioelectric
   risk: low
 tags:
-  - cosmetic
   - glow
   - subculture
-  - bioelectric
+  - subdermal
 conflicts:
   tags:
     - prosthetic

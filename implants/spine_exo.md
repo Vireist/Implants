@@ -2,7 +2,9 @@
 id: spine_exo
 name: Экзокаркас «Каркас»
 category: utility
-quality: corporate
+source: corporate
+vendor: ural_kinetics
+legality: licensed
 cost: 250000
 maintenance: 0
 subscription: false
@@ -15,8 +17,8 @@ energy:
   type: battery
   risk: low
 tags:
-  - spine
   - exo
+  - strength
   - industrial
 maxInstallations: 1
 ---

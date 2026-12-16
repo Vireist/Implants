@@ -2,7 +2,9 @@
 id: synth_heart
 name: Синтетическое сердце
 category: body
-quality: corporate
+source: corporate
+vendor: agro_gen
+legality: licensed
 cost: 250000
 maintenance: 5000
 subscription: false
@@ -12,11 +14,10 @@ extraOccupies: []
 neuralLoad: 1
 capacityBonus: 0
 energy:
-  type: isotope_clean
+  type: isotope
   risk: low
 tags:
-  - body
-  - organ
+  - endurance
 maxInstallations: 1
 ---
 

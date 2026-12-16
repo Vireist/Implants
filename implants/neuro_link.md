@@ -2,7 +2,9 @@
 id: neuro_link
 name: Нейро-линк
 category: neural
-quality: corporate
+source: corporate
+vendor: info_potok
+legality: licensed
 cost: 200000
 maintenance: 1300
 subscription: false
@@ -15,7 +17,6 @@ energy:
   type: battery
   risk: low
 tags:
-  - neural
   - net
 requires:
   attributes:

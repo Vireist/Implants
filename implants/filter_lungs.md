@@ -2,7 +2,9 @@
 id: filter_lungs
 name: Фильтрующие лёгкие
 category: body
-quality: mass
+source: mass
+vendor: agro_gen
+legality: licensed
 cost: 180000
 maintenance: 1700
 subscription: false
@@ -15,7 +17,6 @@ energy:
   type: none
   risk: none
 tags:
-  - body
   - filter
 maxInstallations: 1
 ---

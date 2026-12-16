@@ -1,0 +1,670 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Isotope Character / Build",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "character"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer"
+    },
+    "type": {
+      "enum": [
+        "build",
+        "character",
+        "homebrew",
+        "presets"
+      ]
+    },
+    "character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "logic": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "willpower": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "budget": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "presets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allow": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sources": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "scrap",
+                  "mass",
+                  "corporate",
+                  "state",
+                  "military",
+                  "orbital"
+                ]
+              }
+            },
+            "vendors": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "raggs_tek",
+                  "ural_kinetics",
+                  "agro_gen",
+                  "info_potok",
+                  "gos_cifra",
+                  "mvp",
+                  "sgn",
+                  "first_guard",
+                  "orbital_consortium",
+                  "ripperdoc",
+                  "archivarius",
+                  "other"
+                ]
+              }
+            },
+            "categories": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "neural",
+                  "sensory",
+                  "body",
+                  "arms",
+                  "legs",
+                  "combat",
+                  "utility",
+                  "power",
+                  "armor",
+                  "cosmetic"
+                ]
+              }
+            },
+            "slots": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "cranial",
+                  "eye_left",
+                  "eye_right",
+                  "torso_core",
+                  "spine",
+                  "arm_left",
+                  "arm_right",
+                  "pelvis",
+                  "leg_left",
+                  "leg_right",
+                  "ears",
+                  "throat",
+                  "skin"
+                ]
+              }
+            },
+            "legality": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "licensed",
+                  "gray",
+                  "forbidden"
+                ]
+              }
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "backup",
+                  "vision",
+                  "smoothing",
+                  "audio",
+                  "radio",
+                  "voice",
+                  "crypto",
+                  "memory",
+                  "reflex",
+                  "stim",
+                  "damper",
+                  "net",
+                  "filter",
+                  "antirad",
+                  "stealth",
+                  "strength",
+                  "endurance",
+                  "magnet",
+                  "weapon",
+                  "blade",
+                  "glow",
+                  "id",
+                  "geo",
+                  "prosthetic",
+                  "exo",
+                  "subdermal",
+                  "eye_god",
+                  "litera",
+                  "grad",
+                  "spektr",
+                  "mandatory",
+                  "industrial",
+                  "subculture"
+                ]
+              }
+            },
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "maxCost": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "deny": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sources": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "scrap",
+                  "mass",
+                  "corporate",
+                  "state",
+                  "military",
+                  "orbital"
+                ]
+              }
+            },
+            "vendors": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "raggs_tek",
+                  "ural_kinetics",
+                  "agro_gen",
+                  "info_potok",
+                  "gos_cifra",
+                  "mvp",
+                  "sgn",
+                  "first_guard",
+                  "orbital_consortium",
+                  "ripperdoc",
+                  "archivarius",
+                  "other"
+                ]
+              }
+            },
+            "categories": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "neural",
+                  "sensory",
+                  "body",
+                  "arms",
+                  "legs",
+                  "combat",
+                  "utility",
+                  "power",
+                  "armor",
+                  "cosmetic"
+                ]
+              }
+            },
+            "slots": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "cranial",
+                  "eye_left",
+                  "eye_right",
+                  "torso_core",
+                  "spine",
+                  "arm_left",
+                  "arm_right",
+                  "pelvis",
+                  "leg_left",
+                  "leg_right",
+                  "ears",
+                  "throat",
+                  "skin"
+                ]
+              }
+            },
+            "legality": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "licensed",
+                  "gray",
+                  "forbidden"
+                ]
+              }
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "backup",
+                  "vision",
+                  "smoothing",
+                  "audio",
+                  "radio",
+                  "voice",
+                  "crypto",
+                  "memory",
+                  "reflex",
+                  "stim",
+                  "damper",
+                  "net",
+                  "filter",
+                  "antirad",
+                  "stealth",
+                  "strength",
+                  "endurance",
+                  "magnet",
+                  "weapon",
+                  "blade",
+                  "glow",
+                  "id",
+                  "geo",
+                  "prosthetic",
+                  "exo",
+                  "subdermal",
+                  "eye_god",
+                  "litera",
+                  "grad",
+                  "spektr",
+                  "mandatory",
+                  "industrial",
+                  "subculture"
+                ]
+              }
+            },
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "installed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slot",
+          "implant"
+        ],
+        "properties": {
+          "slot": {
+            "enum": [
+              "cranial",
+              "eye_left",
+              "eye_right",
+              "torso_core",
+              "spine",
+              "arm_left",
+              "arm_right",
+              "pelvis",
+              "leg_left",
+              "leg_right",
+              "ears",
+              "throat",
+              "skin"
+            ]
+          },
+          "implant": {
+            "type": "string"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "cell": {
+            "type": "string",
+            "description": "Подпись изотопной ячейки в этой установке"
+          },
+          "cellRisk": {
+            "enum": [
+              "none",
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      }
+    },
+    "homebrew": {
+      "type": "array",
+      "items": {
+        "$ref": "implant.schema.json"
+      }
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          },
+          "allow": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "scrap",
+                    "mass",
+                    "corporate",
+                    "state",
+                    "military",
+                    "orbital"
+                  ]
+                }
+              },
+              "vendors": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "raggs_tek",
+                    "ural_kinetics",
+                    "agro_gen",
+                    "info_potok",
+                    "gos_cifra",
+                    "mvp",
+                    "sgn",
+                    "first_guard",
+                    "orbital_consortium",
+                    "ripperdoc",
+                    "archivarius",
+                    "other"
+                  ]
+                }
+              },
+              "categories": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "neural",
+                    "sensory",
+                    "body",
+                    "arms",
+                    "legs",
+                    "combat",
+                    "utility",
+                    "power",
+                    "armor",
+                    "cosmetic"
+                  ]
+                }
+              },
+              "slots": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "cranial",
+                    "eye_left",
+                    "eye_right",
+                    "torso_core",
+                    "spine",
+                    "arm_left",
+                    "arm_right",
+                    "pelvis",
+                    "leg_left",
+                    "leg_right",
+                    "ears",
+                    "throat",
+                    "skin"
+                  ]
+                }
+              },
+              "legality": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "licensed",
+                    "gray",
+                    "forbidden"
+                  ]
+                }
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "backup",
+                    "vision",
+                    "smoothing",
+                    "audio",
+                    "radio",
+                    "voice",
+                    "crypto",
+                    "memory",
+                    "reflex",
+                    "stim",
+                    "damper",
+                    "net",
+                    "filter",
+                    "antirad",
+                    "stealth",
+                    "strength",
+                    "endurance",
+                    "magnet",
+                    "weapon",
+                    "blade",
+                    "glow",
+                    "id",
+                    "geo",
+                    "prosthetic",
+                    "exo",
+                    "subdermal",
+                    "eye_god",
+                    "litera",
+                    "grad",
+                    "spektr",
+                    "mandatory",
+                    "industrial",
+                    "subculture"
+                  ]
+                }
+              },
+              "ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "maxCost": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "deny": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "scrap",
+                    "mass",
+                    "corporate",
+                    "state",
+                    "military",
+                    "orbital"
+                  ]
+                }
+              },
+              "vendors": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "raggs_tek",
+                    "ural_kinetics",
+                    "agro_gen",
+                    "info_potok",
+                    "gos_cifra",
+                    "mvp",
+                    "sgn",
+                    "first_guard",
+                    "orbital_consortium",
+                    "ripperdoc",
+                    "archivarius",
+                    "other"
+                  ]
+                }
+              },
+              "categories": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "neural",
+                    "sensory",
+                    "body",
+                    "arms",
+                    "legs",
+                    "combat",
+                    "utility",
+                    "power",
+                    "armor",
+                    "cosmetic"
+                  ]
+                }
+              },
+              "slots": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "cranial",
+                    "eye_left",
+                    "eye_right",
+                    "torso_core",
+                    "spine",
+                    "arm_left",
+                    "arm_right",
+                    "pelvis",
+                    "leg_left",
+                    "leg_right",
+                    "ears",
+                    "throat",
+                    "skin"
+                  ]
+                }
+              },
+              "legality": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "licensed",
+                    "gray",
+                    "forbidden"
+                  ]
+                }
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "backup",
+                    "vision",
+                    "smoothing",
+                    "audio",
+                    "radio",
+                    "voice",
+                    "crypto",
+                    "memory",
+                    "reflex",
+                    "stim",
+                    "damper",
+                    "net",
+                    "filter",
+                    "antirad",
+                    "stealth",
+                    "strength",
+                    "endurance",
+                    "magnet",
+                    "weapon",
+                    "blade",
+                    "glow",
+                    "id",
+                    "geo",
+                    "prosthetic",
+                    "exo",
+                    "subdermal",
+                    "eye_god",
+                    "litera",
+                    "grad",
+                    "spektr",
+                    "mandatory",
+                    "industrial",
+                    "subculture"
+                  ]
+                }
+              },
+              "ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

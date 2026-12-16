@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Изотопный Ярус · Персонажи и доступность</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/addons.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+</head>
+<body>
+<header class="top-bar">
+    <div>
+        <h1>Изотопный Ярус</h1>
+        <p>Конструктор имплантов</p>
+    </div>
+    <nav>
+        <a href="index.html">Конструктор</a>
+        <a href="catalog.html">Каталог</a>
+    </nav>
+    <span class="hdr-tools">
+        <span id="hdr-avail" class="hdr-avail"></span>
+        <select id="hdr-char" class="hdr-char" title="Активный персонаж"></select>
+        <a class="action action-ghost hdr-plus" href="characters.html" title="Управление персонажами" data-gm hidden>＋</a>
+        <button id="hdr-gm" class="action action-ghost hdr-gm" title="Раздел мастера">⚙ МАСТЕРУ</button>
+    </span>
+</header>
+<div id="gm-strip" class="gm-strip" hidden>
+    <span class="gm-label">Режим мастера</span>
+    <a class="action action-ghost" href="editor.html">Мастерская имплантов</a>
+    <a class="action action-ghost" href="characters.html">Персонажи и доступность</a>
+    <button id="gm-exit" class="action action-ghost">Скрыть</button>
+</div>
+
+<main class="catalog-main">
+    <div class="panel">
+        <h2>Персонажи</h2>
+        <div class="actions">
+            <button id="char-new" class="action">＋ Новый персонаж</button>
+            <label class="action action-ghost action-file">Импорт файла<input id="char-file" type="file" accept=".json,.md" hidden /></label>
+            <textarea id="char-code" rows="2" placeholder="Код ISO2…"></textarea>
+            <button id="char-code-btn" class="action action-ghost">Импортировать код</button>
+        </div>
+    </div>
+    <div id="chars-grid" class="chars-grid"></div>
+    <div class="panel" id="char-editor" hidden></div>
+    <div class="panel">
+        <h2>Локальные пресеты доступности</h2>
+        <p class="hint">Пресеты репозитория лежат в config/availability.json. Локальные живут в этом браузере — делись паком или кодом, коммит не нужен.</p>
+        <div class="actions">
+            <button id="lp-export" class="action action-ghost">Скачать пресеты</button>
+            <label class="action action-ghost action-file">Импорт пресетов<input id="lp-import" type="file" accept=".json" hidden /></label>
+            <button id="lp-code" class="action action-ghost">Код пресетов</button>
+        </div>
+        <div id="lp-list" class="lib-list"></div>
+    </div>
+</main>
+
+<div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+<aside id="drawer" class="drawer" aria-label="Карточка импланта"></aside>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<div class="hud-decor" aria-hidden="true">
+    <div class="hud-binary">01001001 01001010
+        01010011 01001111
+        01010100 01001111
+        01010000 01000101
+        01001101 01001101
+        01001011 01000010
+        01010011 01000011
+        01000001 01001110</div>
+    <div class="hud-vertical">BREACH PROTOCOL 104.008</div>
+    <div class="hud-barcode"></div>
+    <div class="hud-terminal">ROOT@IZOTOP-YARUS:~#</div>
+</div>
+
+<script src="vendor/js-yaml.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
